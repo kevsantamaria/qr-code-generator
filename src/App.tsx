@@ -1,31 +1,31 @@
-import LinkInput from '../src/components/LinkInput'
-import QRDisplay from '../src/components/QRDisplay'
-import {useState} from 'react'
-import {validateLink} from './utils/validateLink'
+import LinkInput from '../src/components/LinkInput';
+import QRDisplay from '../src/components/QRDisplay';
+import { useState } from 'react';
+import { validateLink } from './utils/validateLink';
 
 function App() {
-  const [link, setLink] = useState('')
-  const [validLink, setValidLink] = useState<string | null>(null)
+  const [link, setLink] = useState('');
+  const [validLink, setValidLink] = useState<string | null>(null);
 
-    const handleGenerate = () => {
-    if (link === '') return alert('pon algo')
+  const handleGenerate = () => {
+    if (link === '') return alert('pon algo');
     if (validateLink(link)) {
-        setValidLink(link)
+      setValidLink(link);
     } else {
-        alert('ponlo bien')
+      alert('ponlo bien');
     }
-  }
-
-
+  };
 
   return (
     <div>
-      <LinkInput setLink={setLink} handleGenerate={handleGenerate}/>
-      <QRDisplay 
-        link={validLink}
+      <LinkInput
+        setLink={setLink}
+        handleGenerate={handleGenerate}
+        link={link}
       />
+      <QRDisplay link={validLink} />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
