@@ -16,14 +16,11 @@ function App() {
     }
   }
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setLink(value)
-  }
+
 
   return (
     <div>
-      <LinkInput handleChange={handleChange} handleGenerate={handleGenerate}/>
+      <LinkInput setLink={setLink} handleGenerate={handleGenerate}/>
       <QRDisplay 
         link={validLink}
       />
