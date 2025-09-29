@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {validateLink} from '@/utils/validateLink'
+import {validateLink} from '../utils/validateLink'
 
 
 export default function LinkInput() {
@@ -11,7 +11,8 @@ export default function LinkInput() {
   }
   
   const handleGenerate = () => {
-
+    const isValid = validateLink(link);
+    if (!isValid) alert("ponlo bien")
   }
     return (
     <div>
