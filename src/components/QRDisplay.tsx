@@ -9,7 +9,7 @@ export default function QRDisplay({ link }: Props) {
 
   return (
     <div>
-      <QRCodeCanvas value={link} size={200} />
+      <QRCodeCanvas value={link} size={270} />
     </div>
   );
 }
