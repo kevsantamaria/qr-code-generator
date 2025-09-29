@@ -1,6 +1,13 @@
 import { QRCodeCanvas } from 'qrcode.react';
 
-function QRDisplay({link}: string | null) {
+type Props = {
+  link: string | null
+}
+
+function QRDisplay({link}: Props) {
+  
+  if (!link) return null
+  
   return (
     <div>
       <QRCodeCanvas
