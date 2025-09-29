@@ -1,4 +1,4 @@
-export const validateLink = (url: string): boolean => {
+const validateLink = (url: string): boolean => {
   try {
     new URL(url);
     return true;
@@ -6,3 +6,5 @@ export const validateLink = (url: string): boolean => {
     return false;
   }
 };
+
+export default validateLink;

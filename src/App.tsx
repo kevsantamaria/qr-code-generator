@@ -1,9 +1,9 @@
-import LinkInput from '../src/components/LinkInput';
-import QRDisplay from '../src/components/QRDisplay';
+import LinkInput from '@/components/LinkInput';
+import QRDisplay from '@/components/QRDisplay';
 import { useState } from 'react';
-import { validateLink } from './utils/validateLink';
+import validateLink from '@/utils/validateLink';
 
-function App() {
+export default function App() {
   const [link, setLink] = useState('');
   const [validLink, setValidLink] = useState<string | null>(null);
 
@@ -27,5 +27,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

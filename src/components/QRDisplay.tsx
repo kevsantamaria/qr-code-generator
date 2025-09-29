@@ -4,7 +4,7 @@ type Props = {
   link: string | null;
 };
 
-function QRDisplay({ link }: Props) {
+export default function QRDisplay({ link }: Props) {
   if (!link) return null;
 
   return (
@@ -13,5 +13,3 @@ function QRDisplay({ link }: Props) {
     </div>
   );
 }
-
-export default QRDisplay;
