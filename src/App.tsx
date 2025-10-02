@@ -20,8 +20,7 @@ export default function App() {
 
   return (
     <main className="h-screen flex flex-col items-center justify-center-safe gap-8">
-      <h1 className='font-bold text-5xl'>QR Code Generator</h1>
-      <ToastContainer />
+      <h1 className='font-bold text-5xl text-primary'>QR Code Generator</h1>
       <article className="flex flex-col items-center justify-between gap-5">
         <section className=''>
           <LinkInput
@@ -30,10 +29,11 @@ export default function App() {
             link={link}
           />
         </section>
-        <section className='border-4 rounded h-80 w-80 flex items-center justify-center'>
+        <section className='border-3 bg-white rounded-lg h-80 w-80 flex items-center justify-center'>
           <QRDisplay link={validLink} />
         </section>
       </article>
+      <ToastContainer />
     </main>
   );
 }

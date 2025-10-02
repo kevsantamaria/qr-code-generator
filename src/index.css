@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+@theme {
+    --color-primary: #3bc867;
+    --color-background: #dcffe7;
+    --color-foreground: #222222;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: system-ui;
+}
+
+.custom-toast {
+    font-family: system-ui;
+}

@@ -2,7 +2,7 @@ import { Bounce, toast } from 'react-toastify';
 import { getRandomMessage } from '@/utils/messages';
 
 export const toastNotificationEmpty = () => {
-  toast.info(getRandomMessage('empty'), {
+  toast.warning(getRandomMessage('empty'), {
     position: 'bottom-right',
     autoClose: 5000,
     hideProgressBar: false,
@@ -10,7 +10,8 @@ export const toastNotificationEmpty = () => {
     pauseOnHover: true,
     theme: 'colored',
     progress: undefined,
-    closeButton: true,
+    closeButton: false,
+    className: "custom-toast",
     transition: Bounce,
   });
 };
@@ -24,8 +25,8 @@ export const toastNotificationError = () => {
     pauseOnHover: true,
     theme: 'colored',
     progress: undefined,
-    closeButton: true,
-    ariaLabel: 'Nope',
+    closeButton: false,
+    className: "custom-toast",
     transition: Bounce,
   });
 };
