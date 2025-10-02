@@ -1,14 +1,21 @@
 @import "tailwindcss";
+ @plugin "daisyui" {
+   themes: light --default, dark --prefersdark;
+ }
+
+ @plugin "daisyui/theme" {
+    name: custom-light;
+ }
 
 @theme {
-    --color-primary: #3bc867;
-    --color-background: #dcffe7;
-    --color-foreground: #222222;
+    --color-primary-custom: #3bc867;
+    --color-background-custom: #dcffe7;
+    --color-foreground-custom: #222222;
 }
 
 body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--color-background-custom);
+    color: var(--color-foreground-custom);
     font-family: system-ui;
 }
 
