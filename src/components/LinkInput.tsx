@@ -20,11 +20,11 @@ export default function LinkInput({ handleGenerate, setLink, link }: Props) {
         spellCheck="false"
         placeholder="https://www.mysite.com"
         onKeyDown={(e) => e.key === 'Enter' && handleGenerate}
-        className="bg-white border-3 rounded-lg w-60 p-1 selection:bg-primary-custom"
+        className="bg- border-1 rounded-lg max-w-60 p-1 selection:bg-primary"
       />
       <button
         onClick={handleGenerate}
-        className="bg-primary-custom px-4 py-2 font-bold rounded-lg w-30 shadow-lg transition-transform active:scale-95 hover:scale-105"
+        className="bg-primary px-4 py-2 font-bold rounded-lg w-30 shadow-lg transition-transform active:scale-95 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-custom focus-visible:ring-offset-2 cursor-pointer"
       >
         Generate
       </button>
