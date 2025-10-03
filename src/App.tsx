@@ -46,7 +46,7 @@ export default function App() {
         </article>
         <ToastContainer />
       </main>
-      <footer className='w-full absolute bottom-0 left-0 right-0'>
+      <footer className='w-full fixed bottom-2 left-2 text-lg'>
         <Footer/>
       </footer>
     </div>

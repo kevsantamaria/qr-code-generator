@@ -20,7 +20,7 @@ export default function LinkInput({ handleGenerate, setLink, link }: Props) {
         spellCheck="false"
         placeholder="https://www.mysite.com"
         onKeyDown={(e) => e.key === 'Enter' && handleGenerate}
-        className="bg- border-1 rounded-lg max-w-60 p-1 selection:bg-primary"
+        className="input rounded-lg selection:bg-primary"
       />
       <button
         onClick={handleGenerate}
