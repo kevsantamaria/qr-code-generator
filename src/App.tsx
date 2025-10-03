@@ -40,7 +40,7 @@ export default function App() {
               link={link}
             />
           </section>
-          <section className="border-3 rounded-lg shadow-lg h-80 w-80 flex items-center justify-center bg-white">
+          <section className="rounded-lg shadow-lg flex items-center justify-center bg-white">
             <QRDisplay link={validLink} />
           </section>
         </article>
