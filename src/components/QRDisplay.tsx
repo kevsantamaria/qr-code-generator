@@ -10,10 +10,10 @@ export default function QRDisplay({ link }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   if (!link) return null;
 
-  const downloadImg = (dataURL: string, format: string) => {
+  const downloadFile = (url: string, filename: string) => {
     const downloadLink = document.createElement('a');
-    downloadLink.href = dataURL;
-    downloadLink.download = format;
+    downloadLink.href = url;
+    downloadLink.download = filename;
     downloadLink.click();
   };
 
@@ -21,7 +21,7 @@ export default function QRDisplay({ link }: Props) {
     if (!canvasRef.current) return null;
     const dataURL = canvasRef.current.toDataURL('image/png');
 
-    downloadImg(dataURL, 'qr-code.png');
+    downloadFile(dataURL, 'qr-code.png');
   };
 
   const handleDownloadSVG = () => {
@@ -35,24 +35,41 @@ export default function QRDisplay({ link }: Props) {
     const blob = new Blob([svgString], { type: 'image/svg+xml' });
     const urlBlob = URL.createObjectURL(blob);
 
-    downloadImg(urlBlob, 'qr-code.svg');
+    downloadFile(urlBlob, 'qr-code.svg');
     URL.revokeObjectURL(urlBlob); // free memory
   };
 
   return (
-    <div className="">
-      <div className="p-4">
+    <section className="flex flex-col sm:flex-row bg-white text-[#222222] rounded-lg shadow-lg border-3">
+      <main className="p-4">
         <QRCodeCanvas value={link} size={270} ref={canvasRef} />
         <QRCodeSVG value={link} ref={svgRef} className="hidden" />
-      </div>
-      <div className="bg-primary w-full rounded-lg p-2">
-        <button className="btn" onClick={handleDownloadPNG}>
-          Download PNG
-        </button>
-        <button className="btn" onClick={handleDownloadSVG}>
-          Download SVG
-        </button>
-      </div>
-    </div>
+      </main>
+      <aside className="bg-primary w-full rounded p-2 flex flex-col gap-2">
+        <header>
+          <h3 className="font-bold">Download as:</h3>
+        </header>
+        <section className="flex items-center justify-around">
+          <div className="flex flex-col">
+            <label htmlFor="png" className="">
+              PNG
+            </label>
+            <input id="png" type="radio" defaultChecked className="radio" />
+          </div>
+          <div className="flex flex-col">
+            <label htmlFor="svg">SVG</label>
+            <input id="svg" type="radio" className="radio" />
+          </div>
+        </section>
+        <section>
+          <button className="btn" onClick={handleDownloadPNG}>
+            Download PNG
+          </button>
+          <button className="btn" onClick={handleDownloadSVG}>
+            Download SVG
+          </button>
+        </section>
+      </aside>
+    </section>
   );
 }

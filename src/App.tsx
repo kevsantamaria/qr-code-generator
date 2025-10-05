@@ -24,29 +24,29 @@ export default function App() {
   };
 
   return (
-    <div className="h-screen flex flex-col items-center justify-center">
-      <div className="fixed top-4 right-4 text-foreground-custom">
+    <div className="h-screen flex flex-col items-center justify-center mx-auto ">
+      <header className="fixed top-4 right-4 m-2">
         <ThemeSwitcher />
-      </div>
-      <main className="flex flex-col items-center justify-center gap-8 mx-auto">
-        <h1 className="font-bold text-[42px] sm:text-5xl text-primary-custom text-center text-pretty">
+      </header>
+      <section className='mb-4'>
+        <h1 className="font-bold text-[42px] sm:text-5xl text-center text-pretty">
           QR Code Generator
         </h1>
-        <article className="flex flex-col items-center justify-between gap-5">
-          <section>
-            <LinkInput
-              setLink={setLink}
-              handleGenerate={handleGenerate}
-              link={link}
-            />
-          </section>
-          <section className="rounded-lg shadow-lg flex items-center justify-center bg-white">
-            <QRDisplay link={validLink} />
-          </section>
-        </article>
-        <ToastContainer />
+      </section>
+      <main className="flex flex-col items-center justify-between gap-5">
+        <section>
+          <LinkInput
+            setLink={setLink}
+            handleGenerate={handleGenerate}
+            link={link}
+          />
+        </section>
+        <section>
+          <QRDisplay link={validLink} />
+        </section>
       </main>
-      <footer className="w-full fixed bottom-1 left-1 text-lg">
+      <ToastContainer />
+      <footer className="w-full fixed bottom-1 left-1 text-lg m-2">
         <Footer />
       </footer>
     </div>
