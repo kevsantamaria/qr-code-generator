@@ -1,11 +1,12 @@
 import { QRCodeCanvas, QRCodeSVG } from 'qrcode.react';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 type Props = {
   link: string | null;
 };
 
 export default function QRDisplay({ link }: Props) {
+  const [format, setFormat] = useState('png')
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   if (!link) return null;
@@ -39,6 +40,14 @@ export default function QRDisplay({ link }: Props) {
     URL.revokeObjectURL(urlBlob); // free memory
   };
 
+const handleDownload = () => {
+    if (format === 'png') {
+    handleDownloadPNG()
+  } else {
+    handleDownloadSVG()
+  }
+}
+
   return (
     <section className="flex flex-col sm:flex-row bg-white text-[#222222] rounded-lg shadow-lg border-3">
       <main className="p-4">
@@ -54,19 +63,16 @@ export default function QRDisplay({ link }: Props) {
             <label htmlFor="png" className="">
               PNG
             </label>
-            <input id="png" type="radio" defaultChecked className="radio" />
+            <input id="png" value='png' checked={format === 'png'} onChange={() => setFormat('png')} type="radio" defaultChecked className="radio" />
           </div>
           <div className="flex flex-col">
             <label htmlFor="svg">SVG</label>
-            <input id="svg" type="radio" className="radio" />
+            <input id="svg" value='svsg' checked={format === 'svg'} onChange={() => setFormat('svg')} type="radio" className="radio" />
           </div>
         </section>
         <section>
-          <button className="btn" onClick={handleDownloadPNG}>
-            Download PNG
-          </button>
-          <button className="btn" onClick={handleDownloadSVG}>
-            Download SVG
+          <button className="btn" onClick={handleDownload}>
+            Download
           </button>
         </section>
       </aside>
