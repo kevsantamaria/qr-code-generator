@@ -7,23 +7,31 @@ type Props = {
 
 function ColorInputs({ fgColor, setFgColor, bgColor, setBgColor }: Props) {
   return (
-    <div>
-      <label>
-        Foreground Color
+    <div className="flex sm:flex-col flex-row items-center justify-around">
+      <div className="flex flex-col-reverse justify-center items-center">
+        <label htmlFor="fg-color" className="font-bold">
+          Foreground Color
+        </label>
         <input
+          id="fg-color"
           type="color"
           value={fgColor}
           onChange={(e) => setFgColor(e.target.value)}
+          className="w-full h-15 border-none rounded cursor-pointer"
         />
-      </label>
-      <label>
-        Background Color
+      </div>
+      <div className="flex flex-col-reverse justify-center items-center">
+        <label htmlFor="bg-color" className="font-bold">
+          Background Color
+        </label>
         <input
+          id="bg-color"
           type="color"
           value={bgColor}
           onChange={(e) => setBgColor(e.target.value)}
+          className="w-full h-15"
         />
-      </label>
+      </div>
     </div>
   );
 }

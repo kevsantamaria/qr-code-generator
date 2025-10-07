@@ -3,7 +3,7 @@
 @plugin "daisyui/theme" {
     name: "light";  
     --color-primary: #3bc867;
-    --color-accent: #33a557;
+    --color-secondary: #34b45c;
     --color-base-content: #222222; /* foreground */
     --color-base-200: #eeeeee;
     --color-base-100: #f8f9f7; /* background */
@@ -12,10 +12,14 @@
 @plugin "daisyui/theme" {
     name: "dark";  
     --color-primary: #3bc867;
-    --color-accent: #33a557;
+    --color-secondary: #34b45c;
     --color-base-content: #eeeeee; /* foreground */
     --color-base-200: #222222;
     --color-base-100: #222222; /* background */
+}
+
+@theme {
+    --color-base-content-light: #222222; /* same as base-content */
 }
 
 body {
