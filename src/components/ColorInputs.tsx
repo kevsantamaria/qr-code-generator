@@ -17,7 +17,7 @@ function ColorInputs({ fgColor, setFgColor, bgColor, setBgColor }: Props) {
           type="color"
           value={fgColor}
           onChange={(e) => setFgColor(e.target.value)}
-          className="w-full h-15 border-none rounded cursor-pointer"
+          className="w-full h-15 cursor-pointer custom-input-color"
         />
       </div>
       <div className="flex flex-col-reverse justify-center items-center">
@@ -29,7 +29,7 @@ function ColorInputs({ fgColor, setFgColor, bgColor, setBgColor }: Props) {
           type="color"
           value={bgColor}
           onChange={(e) => setBgColor(e.target.value)}
-          className="w-full h-15"
+          className="w-full h-15 cursor-pointer custom-input-color"
         />
       </div>
     </div>
