@@ -15,12 +15,13 @@ export default function LinkInput({ handleGenerate, setLink, link }: Props) {
       <input
         id="link-input"
         type="text"
+        required
         onChange={handleChange}
         value={link}
         autoFocus
         spellCheck="false"
         placeholder="https://mysite.com"
-        onKeyDown={(e) => e.key === 'Enter' && handleGenerate}
+        onKeyDown={(e) => e.key === 'Enter' && handleGenerate()}
         className="input input-primary sm:w-60 w-50 rounded-lg selection:bg-primary"
       />
       <button

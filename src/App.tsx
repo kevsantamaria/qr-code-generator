@@ -18,37 +18,46 @@ export default function App() {
     if (link === '') return toastNotificationEmpty();
     if (validateLink(link)) {
       setValidLink(link);
+      setLink('')
     } else {
       toastNotificationError();
     }
   };
 
   return (
-    <div className="h-screen flex flex-col items-center justify-center mx-auto ">
-      <header className="fixed top-4 right-4 m-2">
-        <ThemeSwitcher />
-      </header>
-      <section className='mb-4'>
-        <h1 className="font-bold text-[42px] sm:text-5xl text-center text-pretty">
-          QR Code Generator
-        </h1>
+  <div className="min-h-screen flex flex-col overflow-hidden">
+    {/* HEADER */}
+    <header className="flex items-center justify-end p-4">
+      <ThemeSwitcher />
+    </header>
+
+    {/* MAIN */}
+    <main className="flex flex-col flex-grow items-center justify-center px-4 text-center gap-6">
+      <h1 className="font-bold text-[42px] sm:text-5xl text-pretty">
+        QR Code Generator
+      </h1>
+
+      <section>
+        <LinkInput
+          setLink={setLink}
+          handleGenerate={handleGenerate}
+          link={link}
+        />
       </section>
-      <main className="flex flex-col items-center justify-between gap-5">
-        <section>
-          <LinkInput
-            setLink={setLink}
-            handleGenerate={handleGenerate}
-            link={link}
-          />
-        </section>
-        <section>
-          <QRDisplay link={validLink} />
-        </section>
-      </main>
-      <ToastContainer />
-      <footer className="w-full fixed bottom-1 left-1 text-lg m-2">
-        <Footer />
-      </footer>
-    </div>
-  );
+
+      <section>
+        <QRDisplay link={validLink} />
+      </section>
+    </main>
+
+    {/* TOASTS */}
+    <ToastContainer />
+
+    {/* FOOTER */}
+    <footer className="p-4 text-left">
+      <Footer />
+    </footer>
+  </div>
+);
+
 }
