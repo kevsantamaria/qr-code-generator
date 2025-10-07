@@ -1,59 +1,69 @@
 # QR Code Generator
 
-A simple **React + TypeScript** web application that allows you to generate and download QR codes from user-inputted URLs.
+A modern **React + TypeScript** web application built with **Tailwind CSS** and **DaisyUI**, that allows users to generate, customize, and download QR codes from URLs.
 
 ## ⚡ Features
 
-1. URL validation.
-2. Responsive UI with Light and Dark mode.
-3. Toast notifications for empty input or invalid URL.
-4. QR code generation dynamically.
-5. Download QR as PNG or SVG.
+- Real-time QR generation from a user-provided URL.  
+- URL validation to prevent invalid inputs.  
+- Toast notifications for user feedback (empty or invalid URLs).  
+- Theme switcher and dynamic theme detection — automatically adapts to your system’s light/dark mode.  
+- Customizable QR colors (background & foreground).  
+- Download options: export your QR as **PNG** or **SVG**.  
 
-## 📸 Screenshots / Demo
+## 🧩 Tech Stack
 
-![QR Generator Demo](./screenshots/demo.gif)  
-*Shows generating a QR code in real-time from a URL input.*
+- **React + TypeScript**  
+- **Vite** (bundler)  
+- **Tailwind CSS + DaisyUI** (styling & theming)  
+- **Tabler Icons** (icons)  
+- **React-Toastify** (notifications)  
+- **Bun** (package manager & runtime)
 
-**Live Demo (if deployed):**  
-[https://your-demo-link.vercel.app](https://your-demo-link.vercel.app)
+## 📸 Preview
 
-## 🚀 Installation
+*(Example demo GIF or screenshot)*  
+![QR Generator Demo](./screenshots/demo.gif)
 
-1. Clone the repo:
-```bash
-git clone https://github.com/kevsantamaria/qr-code-generator.git
+**Live Demo:**  
+[https://your-demo-link.netlify.app](https://your-demo-link.netlify.app)
 
-cd qr-code-generator
-```
+## 🚀 Installation & Setup
 
-2. Install dependencies:
-```bash
-bun install
-```
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/kevsantamaria/qr-code-generator.git
+   cd qr-code-generator
+   ```
 
-3. Start development server:
-```bash
-bun dev
-```
+2. **Install dependencies**
 
-4. Open in browser:
-```
-http://localhost:5173
-```
+   ```bash
+   npm install
+   ```
 
-## 🔧 Usage
+3. **Start the development server**
 
-1. Enter a valid URL (e.g., `https://google.com`).
-2. Click the **Generate** button.
-3. See the corresponding QR code appear.
-4. (Optional) Download as PNG or SVG.
+   ```bash
+   npm run dev
+   ```
 
-## 🌐 Future Improvements / Roadmap
+4. **Open in your browser**
+
+   ```
+   http://localhost:5173
+   ```
+
+## 🧭 Project Roadmap
 
 * [x] Generate QR from URL
 * [x] URL validation
-* [x] Download QR as PNG or SVG
-* [ ] Customize QR colors, size, and optional logo
-* [ ] Animations or dynamic styling with `QRCodeSVG`
-* [x] Dark/Light mode support for the app
+* [x] Download as PNG or SVG
+* [x] Dark/Light theme support
+* [x] Theme auto-detection
+* [x] Custom QR colors (foreground/background)
+* [ ] Add QR logo overlay support
+* [ ] Animate QR code transitions
+* [ ] Add user-selectable QR size presets
+
+Built with ❤️ by **[Kevin Santamaria](https://github.com/kevsantamaria)**
