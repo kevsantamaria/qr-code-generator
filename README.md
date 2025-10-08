@@ -4,7 +4,7 @@ A simple **React + TypeScript** web application built with **Tailwind CSS** and 
 
 ## 📸 Preview
 
-![QR Generator Demo](./public/screenshot.png)
+![QR Generator Demo](./public/screenshot.webp)
 
 **Live Demo:**  
 [https://qrcoodegenerator.netlify.app/](https://qrcoodegenerator.netlify.app/)
