@@ -1,6 +1,13 @@
 # QR Code Generator
 
-A modern **React + TypeScript** web application built with **Tailwind CSS** and **DaisyUI**, that allows users to generate, customize, and download QR codes from URLs.
+A simple **React + TypeScript** web application built with **Tailwind CSS** and **DaisyUI**, that allows users to generate, customize, and download QR codes from URLs.
+
+## 📸 Preview
+
+![QR Generator Demo](./public/screenshot.png)
+
+**Live Demo:**  
+[https://your-demo-link.netlify.app](https://your-demo-link.netlify.app)
 
 ## ⚡ Features
 
@@ -16,17 +23,8 @@ A modern **React + TypeScript** web application built with **Tailwind CSS** and 
 - **React + TypeScript**  
 - **Vite** (bundler)  
 - **Tailwind CSS + DaisyUI** (styling & theming)  
-- **Tabler Icons** (icons)  
 - **React-Toastify** (notifications)  
 - **Bun** (package manager & runtime)
-
-## 📸 Preview
-
-*(Example demo GIF or screenshot)*  
-![QR Generator Demo](./screenshots/demo.gif)
-
-**Live Demo:**  
-[https://your-demo-link.netlify.app](https://your-demo-link.netlify.app)
 
 ## 🚀 Installation & Setup
 
@@ -53,17 +51,5 @@ A modern **React + TypeScript** web application built with **Tailwind CSS** and 
    ```
    http://localhost:5173
    ```
-
-## 🧭 Project Roadmap
-
-* [x] Generate QR from URL
-* [x] URL validation
-* [x] Download as PNG or SVG
-* [x] Dark/Light theme support
-* [x] Theme auto-detection
-* [x] Custom QR colors (foreground/background)
-* [ ] Add QR logo overlay support
-* [ ] Animate QR code transitions
-* [ ] Add user-selectable QR size presets
 
 Built with ❤️ by **[Kevin Santamaria](https://github.com/kevsantamaria)**
